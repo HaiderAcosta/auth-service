@@ -15,28 +15,28 @@ Spring Boot y arquitectura hexagonal (Ports & Adapters).
 
 ## Arquitectura
 
-El proyecto sigue arquitectura hexagonal separando claramente tres capas:
+El proyecto sigue una arquitectura hexagonal, separando el dominio de la infraestructura y evitando que la lógica de negocio dependa directamente de frameworks o tecnologías externas.
+
+```text
 src/main/java/com/ecomerce/auth/
-
-
 │
-├── domain/                        Núcleo del negocio sin dependencias de framework
-│   ├── model/                     Entidades de dominio
-│   ├── gateway/                   Puertos de salida (interfaces)
-│   ├── usecase/                   Lógica de negocio
-│   └── exception/                 Excepciones de dominio
+├── domain/                         Núcleo del negocio sin dependencias de framework
+│   ├── model/                      Entidades de dominio
+│   ├── gateway/                    Puertos de salida (interfaces)
+│   ├── usecase/                    Lógica de negocio
+│   └── exception/                  Excepciones de dominio
 │
 ├── application/
-│   └── config/                    Wiring manual de casos de uso
+│   └── config/                     Wiring manual de casos de uso
 │
-└── infrastructure/                Todo lo que depende de tecnología
-├── entrypoints/               Controladores REST y DTOs
-├── adapters/jpa/              Implementación de repositorios
-├── mapper/                    Conversión entre capas
-├── security/                  JWT filter y servicio
-├── exception/                 Manejo global de errores
-└── config/                    Seguridad y beans
-
+└── infrastructure/                 Todo lo que depende de tecnología
+    ├── entrypoints/                Controladores REST y DTOs
+    ├── adapters/jpa/               Implementación de repositorios
+    ├── mapper/                     Conversión entre capas
+    ├── security/                   JWT filter y servicio
+    ├── exception/                  Manejo global de errores
+    └── config/                     Seguridad y beans
+```
 
 ## Requisitos
 
